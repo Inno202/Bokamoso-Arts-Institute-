@@ -4,6 +4,7 @@ import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 import { execSync } from 'node:child_process';
 import firebaseConfig from './firebase-applet-config.json';
+import site from './site.config.json';
 
 // Which release a page came from, so an error report says whether it is from an old copy.
 const RELEASE = (() => {
@@ -45,7 +46,8 @@ const cspPlugin = (mode: string): Plugin => ({
 });
 
 export default defineConfig(({ mode }) => ({
-  base: '/Bokamoso-Arts-Institute-/',
+  // Where the site lives (site.config.json): the root of bai.clientdev.co.za.
+  base: site.base,
   define: { __RELEASE__: JSON.stringify(RELEASE) },
   plugins: [react(), tailwindcss(), cspPlugin(mode)],
   resolve: {
