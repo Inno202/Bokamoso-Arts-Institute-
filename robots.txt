@@ -1,0 +1,11 @@
+# Bokamoso Arts Institute. Signed-in and staff pages also carry "noindex".
+User-agent: *
+Disallow: /account/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /my-tickets/
+Disallow: /dashboard/
+Disallow: /scanner/
+Disallow: /admin/
+
+Sitemap: https://bai.clientdev.co.za/sitemap.xml
