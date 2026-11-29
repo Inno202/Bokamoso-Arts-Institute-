@@ -1,7 +1,7 @@
 // Serves dist/ the way GitHub Pages does (/dir -> /dir/, index.html, 404.html),
 // so the pre-rendered build can be tested locally. Usage: node scripts/serve-dist.cjs [dist] [port]
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
-const root = process.argv[2] || 'dist', port = Number(process.argv[3] || 4321), base = '/Bokamoso-Arts-Institute-';
+const root = process.argv[2] || 'dist', port = Number(process.argv[3] || 4321), base = require('../site.config.json').base.replace(/\/$/, '');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon' };
 http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);

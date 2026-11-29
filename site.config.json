@@ -1,0 +1,5 @@
+{
+  "_comment": "Where the website lives. Change both together if the address ever changes; public/CNAME must match origin's host name.",
+  "origin": "https://bai.clientdev.co.za",
+  "base": "/"
+}

@@ -150,10 +150,12 @@ test('the site can be installed: the app manifest is linked, valid and opens on 
   const manifest = await (await request.get(new URL(href!, page.url()).href)).json();
   expect(manifest.short_name).toBe('BAI');
   expect(manifest.display).toBe('standalone');
-  expect(manifest.start_url).toBe('/Bokamoso-Arts-Institute-/');
+  // Paths in a manifest are relative to the manifest itself, so it works at any address.
+  const manifestUrl = new URL(href!, page.url()).href;
+  expect(new URL(manifest.start_url, manifestUrl).href).toBe(new URL('', page.url()).href.replace(/\/?$/, '/'));
   expect(manifest.icons.some((i: { purpose?: string }) => i.purpose === 'maskable')).toBe(true);
-  for (const icon of manifest.icons) expect((await request.get(new URL(icon.src, page.url()).href)).ok()).toBe(true);
-  expect((await request.get(new URL(manifest.start_url, page.url()).href)).ok()).toBe(true);
+  for (const icon of manifest.icons) expect((await request.get(new URL(icon.src, manifestUrl).href)).ok()).toBe(true);
+  expect((await request.get(new URL(manifest.start_url, manifestUrl).href)).ok()).toBe(true);
   // The install offer is never made on the home page.
   await expect(page.getByRole('region', { name: 'Add BAI to your home screen' })).toHaveCount(0);
 });

@@ -21,9 +21,11 @@ import { pathToFileURL } from 'node:url';
 
 const DIST = 'dist';
 const config = JSON.parse(await readFile('firebase-applet-config.json', 'utf8'));
-const BASE = '/Bokamoso-Arts-Institute-';
+const siteConfig = JSON.parse(await readFile('site.config.json', 'utf8'));
+// The path the site lives under, without a trailing slash ('' at the root of the domain).
+const BASE = siteConfig.base.replace(/\/$/, '');
 // Where the published site lives, for search engines (canonical links, sitemap, event data).
-const SITE = `https://inno202.github.io${BASE}`;
+const SITE = `${siteConfig.origin}${BASE}`;
 
 const TITLES = {
   '/': 'Bokamoso Arts Institute | Choral excellence from Mabopane',

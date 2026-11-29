@@ -21,6 +21,9 @@ npm run build      # static site in dist/
 
 ### Publishing (one source, one way)
 
+**The address.** The site lives at **https://bai.clientdev.co.za**, set in `site.config.json` (origin and base path) and `public/CNAME` (the host name GitHub Pages serves). The DNS record is a CNAME from `bai` to `inno202.github.io`. GitHub sends the old `inno202.github.io/Bokamoso-Arts-Institute-/` addresses there. To move the site again, change those two files together, and add the new domain to Firebase's authorised domains and to the reCAPTCHA key **before** publishing.
+
+
 - **`main` is the live website.** GitHub publishes it automatically (`.github/workflows/publish.yml`): within minutes of every change merged into `main`, and every hour so pages built in advance carry the latest content saved in the admin area. It can also be run by hand: GitHub > Actions > Publish site > Run workflow.
 - Changes are made on a working branch and merged into `main` through a pull request. Nothing is published from anyone's own computer: `npm run deploy` only prints this reminder.
 - **Content is not in git.** Page text, photos, team members and events live in the Firebase database and are edited in the admin area. A code change never overwrites them.
@@ -67,7 +70,7 @@ Deactivating an account (`isActive: false`) signs the person out and removes all
 
 `npm run build` produces finished HTML for every public page (home, about, our work, events, traditions, sign-in, sign-up and the policies), with the site's current content from the database baked in. Pages appear instantly, work for search engines and link previews, and are then brought to life in the browser. If the database cannot be reached during a build, the built-in defaults are used and the build still succeeds.
 
-- Addresses are real paths, such as `/Bokamoso-Arts-Institute-/events`. Old `#/events` links are redirected automatically.
+- Addresses are real paths, such as `https://bai.clientdev.co.za/events`. Old `#/events` links are redirected automatically.
 - Content edited in the admin area appears straight away without a rebuild; the next build bakes it into the HTML too.
 - Pages that depend on who is signed in (bag, checkout, tickets, staff pages) are not pre-rendered.
 
@@ -106,10 +109,10 @@ These live in the Firebase, Cloudinary and Google consoles, not in this code:
 1. **App Check enforcement** (Firebase → App Check → APIs). After the site has run for a day, when most requests show as verified, press **Enforce** for Cloud Firestore and Authentication. Requests that do not come from the real website are then refused.
 2. **Password policy** (Firebase → Authentication → Settings → Password policy): require at least 8 characters with a mix of letters and numbers.
 3. **Email enumeration protection** (Firebase → Authentication → Settings → User actions): on, so sign-in errors never reveal whether an email has an account.
-4. **Authorised domains** (Firebase → Authentication → Settings): only `inno202.github.io` (and `localhost` for development).
+4. **Authorised domains** (Firebase → Authentication → Settings): `bai.clientdev.co.za` (and `localhost` for development). Keep `inno202.github.io` only while the old address is still in use.
 5. **Database backups** (needs the Blaze plan): Firebase → Firestore → Disaster recovery → scheduled backups, daily, kept for 7 to 14 days.
 6. **Cloudinary preset `bai_media`**: unsigned, asset folder `bokamoso`; if your plan offers them, also allowed formats `jpg, png, webp` and a 10 MB limit.
-7. **Google Search Console**: add the property `https://inno202.github.io/Bokamoso-Arts-Institute-/`, verify it, and submit `sitemap.xml`. GitHub Pages project sites cannot serve a root `robots.txt`; signed-in and staff pages carry `noindex` instead.
+7. **Google Search Console**: add the property `https://bai.clientdev.co.za/`, verify it, and submit `sitemap.xml`. `public/robots.txt` keeps signed-in and staff pages out of search (they also carry `noindex`).
 8. **Dependabot** (`.github/dependabot.yml`) opens pull requests on Monday mornings when a library or a GitHub Action needs updating. Nothing is merged automatically. To review one: check that its tests and the Lighthouse check are green, read the change notes for anything marked breaking, then merge. Small updates arrive grouped in one pull request.
 
 ## Speed and accessibility checks (Lighthouse)
