@@ -51,7 +51,9 @@ export function formatCurrency(amount: number, currency?: unknown) {
 
 /** Turns Firebase/JS errors into something a visitor can act on, without leaking internals. */
 export function friendlyError(err: unknown, fallback = 'Something went wrong. Please try again.') {
-  const code = (err as { code?: string })?.code || '';
+  // Firebase builds some codes from the server's sentence, full stop included
+  // ("auth/firebase-app-check-token-is-invalid."), so a trailing full stop is ignored.
+  const code = ((err as { code?: string })?.code || '').replace(/\.$/, '');
   const map: Record<string, string> = {
     'auth/invalid-credential': 'That email and password do not match. Check them and try again.',
     'auth/wrong-password': 'That email and password do not match. Check them and try again.',
