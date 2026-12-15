@@ -451,6 +451,8 @@ describe('sign-in error messages', () => {
     const policy = Object.assign(new Error('Firebase: Missing password requirements: [Password must contain an upper case character, Password must contain a numeric character] (auth/password-does-not-meet-requirements).'), { code: 'auth/password-does-not-meet-requirements' });
     expect(friendlyError(policy)).toBe('Choose a stronger password. Password must contain an upper case character. Password must contain a numeric character.');
     expect(friendlyError({ code: 'auth/firebase-app-check-token-is-invalid' })).toMatch(/real browser/);
+    // Firebase sends this one with a full stop on the end of the code.
+    expect(friendlyError({ code: 'auth/firebase-app-check-token-is-invalid.' })).toMatch(/real browser/);
   });
 });
 
